@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>FIAB Pavia</title>
+<meta name="claude:search" content="Bozza del sito di un'associazione di ciclisti urbani. Mostra le prossime pedalate, i dati sugli incidenti in bici, le quote per iscriversi e i contatti. Una pagina con grandi fotografie di gite in bici in città e in campagna, nei colori giallo e blu.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Pedalate, sicurezza stradale e città a misura di bici: la sezione di Pavia della Federazione Italiana Ambiente e Bicicletta.">
+<style>
+@font-face{font-family:Gabarito;src:url(font/gabarito-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Figtree;src:url(font/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
+/* COLORI: ink = blu scuro dei testi, water = blu delle fasce, brick = blu dei numeri, sun = giallo del logo, line = righe sottili */
+:root{color-scheme:light;--ink:#0e2744;--water:#1d4f85;--brick:#1f62a8;--sun:#fae060;--line:#ccd6e0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Gabarito,system-ui,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(52px,8vw,104px);font-weight:800;letter-spacing:-.02em;max-width:12ch}
+h2{font-size:clamp(32px,4vw,48px);font-weight:800;letter-spacing:-.01em}
+h3{font-size:23px;font-weight:700}
+p{margin:0;max-width:62ch}a{color:inherit}
+.in{max-width:1200px;margin:auto;padding-inline:max(5vw,18px)}
+.band{padding-block:clamp(52px,7vw,96px)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:99px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none}
+.btn:hover{background:var(--brick)}.btn.sun{background:var(--sun);color:var(--ink)}.btn.sun:hover{background:#fff}
+.btn.out{background:none;color:inherit;box-shadow:inset 0 0 0 2px}.btn.out:hover{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
+.draft{background:var(--ink);color:#fff;font-size:14px;padding:8px 0}
+header{position:sticky;top:0;background:#fff;z-index:5;border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;gap:8px 26px;min-height:76px}
+.logo{margin-right:auto;display:block;line-height:0}.logo img{width:60px;height:auto}img{max-width:100%}.ph{display:block;width:100%;object-fit:cover;border-radius:14px}
+nav{display:flex;gap:22px}nav a{text-decoration:none;font-weight:600;padding:11px 0;white-space:nowrap}nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.hero{position:relative;background:var(--sun)}
+.hero .bg{display:block;width:100%;height:clamp(560px,56vw,820px);object-fit:cover;object-position:50% 38%}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 36% 32% at 22% 36%,#bfe0fb 50%,#bfe0fb00)}.hero .in{position:absolute;inset:0;padding-top:clamp(36px,4.5vw,72px);display:grid;gap:18px;align-content:start}
+.hero p{font-size:20px;max-width:36ch;font-weight:500}.acts{display:flex;flex-wrap:wrap;gap:12px}
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:64px}.shots figure{margin:0}.shots img{aspect-ratio:4/5}.shots figcaption{margin-top:8px;font-weight:600}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 40px;margin-bottom:32px}
+.ride{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:6px 32px;padding:26px 0;border-top:2px solid var(--ink);align-items:start}
+.day{font:800 60px/.9 Gabarito,sans-serif;color:var(--brick)}.day small{display:block;font:600 16px/1.3 Figtree,sans-serif;color:var(--ink);margin-top:8px}
+.facts{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:10px;font-weight:600}
+.tag{display:inline-block;background:var(--sun);border-radius:5px;padding:2px 9px;font:700 14px/1.5 Figtree,sans-serif;margin-left:10px;vertical-align:middle}
+.old{margin-top:44px}.old h3{margin-bottom:14px}
+.old ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:0 32px}
+.old li{border-top:1px solid var(--line);padding:14px 0}.old li a{font-weight:700}.old span{display:block;font-size:15px}
+.safe{background:var(--water);color:#fff}
+.safe .in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.1fr);gap:40px 72px;align-items:stretch}.safe .ph{height:100%;max-height:820px}
+.safe p{margin:18px 0 26px}.big{font-size:clamp(110px,15vw,190px);font-weight:900;line-height:.8;color:var(--sun)}
+.dots{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;margin:22px 0 14px}.dots svg{width:100%;display:block;color:#a9cdf0}
+.safe small{font-size:15px}
+.join{background:var(--sun)}
+.join .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 72px}
+.join .in{align-items:center}.join ul{padding-left:20px;margin:22px 0 28px}.join .ph{aspect-ratio:3/2;margin-bottom:34px}.join li{margin:8px 0}
+dl{margin:0}dl div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-top:2px solid var(--ink);padding:13px 0}dt{font-weight:600}dd{margin:0;font:800 34px/1 Gabarito,sans-serif}dt small{display:block;font-weight:400;font-size:15px}
+.who .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px 72px}.who p+p{margin-top:16px}.who h2{margin-bottom:22px}.who .ph{height:100%;max-height:760px;object-position:40% 60%}
+.news{background:var(--water);color:#fff;border-radius:14px;padding:32px;margin-top:36px;display:grid;gap:16px;align-content:start;justify-items:start}
+footer{background:var(--ink);color:#fff}
+footer .in{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px 56px;padding-block:56px}
+footer h2{margin-bottom:16px}footer h3{margin-bottom:8px}footer .in div a{display:block;width:fit-content;padding:9px 0;min-height:44px}
+@media(max-width:900px){.hero::before{display:none}.hero .in{position:static;padding-block:36px 32px}.hero .bg{height:auto;aspect-ratio:5/4;object-position:62% 60%}.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.safe .ph,.who .ph{height:auto;aspect-ratio:4/3}header .in{flex-wrap:wrap;padding-block:12px 4px}nav{order:3;width:100%;overflow-x:auto;gap:20px}.safe .in,.join .in,.who .in,footer .in{grid-template-columns:minmax(0,1fr)}html{scroll-padding-top:140px}}
+@media(max-width:620px){.ride{grid-template-columns:82px minmax(0,1fr);gap:14px 18px}.day{font-size:46px}.ride>.btn{grid-column:2;justify-self:start}.tag{margin:6px 0 0;display:table}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<div class="draft"><div class="in">Bozza da commentare: il sito vero non è stato toccato.</div></div>
+
+<!-- ===== MENU E LOGO ===== -->
+<header><div class="in"><a class="logo" href="#inizio"><img src="foto/logo.png" alt="FIAB Pavia, torna all'inizio"></a>
+<nav aria-label="Menu"><a href="#pedalate">Pedalate</a><a href="#sicurezza">Sicurezza</a><a href="#chi-siamo">Chi siamo</a><a href="#contatti">Contatti</a></nav>
+<a class="btn" href="#associati">Associati</a></div></header>
+<main>
+
+<!-- ===== APERTURA: titolo e foto grande =====
+     I testi con data-v="..." vengono dal file testi.csv: cambiali lì, non qui. -->
+<section class="hero" id="inizio"><div class="in"><h1 data-v="Titolo">Pavia pedala</h1>
+<p data-v="Sottotitolo">Pedaliamo insieme alla scoperta del territorio e lavoriamo per una Pavia più ciclabile e sicura per tutti.</p>
+<div class="acts"><a class="btn" href="#pedalate">Vedi le prossime pedalate</a></div></div>
+<img class="bg" src="foto/duomo.jpg" alt="Biciclette in piazza della Vittoria, con la cupola del Duomo di Pavia sullo sfondo"></section>
+
+
+<!-- ===== PEDALATE: l'elenco viene dal file pedalate.csv. Sotto ci sono le quattro foto ===== -->
+<section class="band" id="pedalate"><div class="in"><div class="top"><h2>Prossime pedalate</h2><p>Giri in giornata adatti a tutti, più incontri per una città a misura di bici.</p></div>
+<div id="next"><p>Carico le pedalate…</p></div>
+<div class="old" id="oldbox" hidden><h3>Le ultime che abbiamo fatto</h3><ul id="old"></ul></div>
+<div class="shots"><figure><img class="ph" loading="lazy" src="foto/ticino.jpg" alt="Una fila di ciclisti saluta pedalando sulla riva del Ticino"><figcaption>Lungo il Ticino</figcaption></figure>
+<figure><img class="ph" loading="lazy" src="foto/arco.jpg" alt="Un gruppo numeroso di ciclisti esce dal portone del Castello"><figcaption>Al Castello</figcaption></figure>
+<figure><img class="ph" loading="lazy" src="foto/sterrata.jpg" alt="Ciclisti di spalle su una strada sterrata tra gli alberi"><figcaption>Per strade sterrate</figcaption></figure>
+<figure><img class="ph" loading="lazy" src="foto/officina.jpg" alt="Un volontario ripara una bici da bambina su un prato"><figcaption>Ad aggiustare bici</figcaption></figure></div></div></section>
+
+
+<!-- ===== SICUREZZA E INCIDENTI ===== -->
+<section class="band safe" id="sicurezza"><div class="in"><img class="ph" loading="lazy" src="foto/ciclabile.jpg" alt="Due persone in bici su una pista ciclabile al tramonto"><div><h2>Contiamo gli incidenti, perché diminuiscano</h2>
+<p>La sicurezza di chi va in bici è il nostro primo obiettivo. Per questo teniamo il conto degli incidenti in città e segniamo su una mappa dove succedono.</p>
+<a class="btn sun" href="https://www.google.com/maps/d/viewer?mid=1XTWDktD_D9SUxgWVVGHa55_2QEm4Z78">Apri la mappa degli incidenti</a>
+<div class="big" style="margin-top:44px" data-v="Incidenti numero">36</div><div class="dots" id="dots" aria-hidden="true"></div><p style="margin:0 0 14px"><strong data-v="Incidenti frase">incidenti in bici a Pavia nel 2024, uno dei quali mortale.</strong> <span data-v="Incidenti aggiornamento">Nel 2025 erano 7 al 29 maggio.</span></p>
+<small>Dati parziali e non ufficiali, raccolti dagli articoli della Provincia Pavese.</small></div></div></section>
+
+
+<!-- ===== ASSOCIATI: vantaggi, bottone e quote ===== -->
+<section class="band join" id="associati"><div class="in"><div><img class="ph" loading="lazy" src="foto/gruppo.jpg" alt="Soci in bici in centro, con la bandiera gialla di FIAB Pavia"><h2>Associati e pedala con noi</h2>
+<ul><li>Sei assicurato per la responsabilità civile quando vai in bici, in Italia e in Europa.</li><li>Sei socio anche di FIAB Italia e partecipi alle iniziative in tutte le città.</li><li>Hai sconti sulle iniziative di FIAB Pavia.</li></ul>
+<a class="btn" href="https://paolos-beautiful-site-3a4445.webflow.io/locations">Scegli la quota e iscriviti</a></div>
+<dl><div><dt>Socio semplice</dt><dd data-v="Quota socio semplice">25 €</dd></div><div><dt>Socio sostenitore</dt><dd data-v="Quota socio sostenitore">30 €</dd></div><div><dt>Under 30</dt><dd data-v="Quota under 30">20 €</dd></div><div><dt>Junior<small>fino ai 12 anni</small></dt><dd data-v="Quota junior">10 €</dd></div><div><dt>Benemerito</dt><dd data-v="Quota benemerito">94 €</dd></div></dl></div></section>
+
+
+<!-- ===== CHI SIAMO E NEWSLETTER ===== -->
+<section class="band who" id="chi-siamo"><div class="in"><div><h2>Cittadini che vogliono una Pavia più ciclabile</h2>
+<p>FIAB Pavia è nata nel 2016. Siamo la sezione pavese della <a href="https://fiabitalia.it">Federazione Italiana Ambiente e Bicicletta</a>.</p>
+<p data-v="Chi siamo">In questi anni abbiamo ottenuto nuove piste ciclabili e isole salvapedone, che proteggono chi attraversa la strada. E abbiamo organizzato tante pedalate per far conoscere il territorio, dalle ciclabili di Torre d'Isola ai luoghi della battaglia di Pavia.</p>
+<p>Collaboriamo volentieri con scuole e associazioni: se hai un'idea per un evento, <a href="#contatti">scrivici</a>.</p>
+<div class="news"><h3 style="font-size:32px">Le nostre notizie, via email</h3><p>Pedalate in arrivo e novità sulla ciclabilità a Pavia nella nostra newsletter gratuita.</p><a class="btn sun" href="https://fiabpavia.substack.com">Leggi e iscriviti</a></div></div><img class="ph" loading="lazy" src="foto/castello.jpg" alt="La bandiera di FIAB Pavia su una bici davanti al Castello Visconteo"></div></section>
+</main>
+
+<!-- ===== CONTATTI, in fondo alla pagina ===== -->
+<footer id="contatti"><div class="in"><div><h2>Scrivici</h2><p>Per informazioni, proposte o per entrare nel gruppo WhatsApp delle pedalate.</p></div>
+<div><h3>Contatti</h3><a href="mailto:info@fiabpavia.it">info@fiabpavia.it</a><a href="tel:+393470413196">347 041 3196</a></div>
+<div><h3>Seguici</h3><a href="https://www.instagram.com/fiab_pavia/">Instagram</a><a href="https://fiabpavia.substack.com">Newsletter</a><a href="https://fiabitalia.it">FIAB Italia</a></div></div></footer>
+
+<!-- ===== MECCANISMO che legge le tabelle: meglio non toccarlo ===== -->
+<script>{
+// Indirizzo della tabella delle pedalate. Nel sito vero: il link "Pubblica sul web" (formato CSV) del foglio Google.
+const TABELLA='pedalate.csv',TESTI='testi.csv';
+const $=i=>document.getElementById(i);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+const dots=n=>$('dots').innerHTML=Array.from({length:Math.min(n,120)},(_,i)=>`<svg viewBox="0 0 40 26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><circle cx="8" cy="18" r="6.5"/><circle cx="32" cy="18" r="6.5"/><path d="M8 18 15 7H27L19 18ZM15 7 19 18M25 3h4M26 3l6 15M12 4h6"/></svg>`).join('');dots(36);
+const csv=t=>{const R=[];let r=[],f='',q=false;t=t.replace(/^\uFEFF/,'');for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);R.push(r);r=[];f=''}else if(c!='\r')f+=c}if(f||r.length){r.push(f);R.push(r)}
+const h=R.shift().map(x=>x.trim());return R.map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]||'').trim()])))};
+const data=s=>{const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s||'');return m?new Date(+m[3],m[2]-1,+m[1]):null};
+const link=(u,x,c)=>{const a=el('a',c,x);a.href=u;return a};
+const show=rows=>{const t=new Date();t.setHours(0,0,0,0);
+const all=rows.map(r=>({...r,d:data(r.Data)})).filter(r=>r.d&&r.Titolo);
+const nx=all.filter(r=>r.d>=t).sort((a,b)=>a.d-b.d),old=all.filter(r=>r.d<t&&r.Stato!='Esempio').sort((a,b)=>b.d-a.d).slice(0,3);
+const N=$('next');N.replaceChildren();
+if(!nx.length)N.append(el('p','','Stiamo preparando le prossime pedalate. Iscriviti alla newsletter per saperlo per primo.'));
+for(const r of nx){const a=el('article','ride'),d=el('div','day',String(r.d.getDate()));d.append(el('small','',r.d.toLocaleDateString('it-IT',{month:'long',year:'numeric'})));
+const b=el('div'),h=el('h3','',r.Titolo);if(r.Stato)h.append(el('span','tag',r.Stato));b.append(h,el('p','',r.Descrizione));
+const f=el('div','facts');for(const x of[r.Ritrovo,r.Km&&r.Km+' km',r.Costo&&'Costo: '+r.Costo.replace(/^D/,'d')])if(x)f.append(el('span','',x));b.append(f);a.append(d,b);
+if(/^https:\/\//.test(r.Link)&&r.Stato!='Annullata')a.append(link(r.Link,'Iscriviti','btn'));N.append(a)}
+$('old').replaceChildren(...old.map(r=>{const l=el('li');l.append(/^https:\/\//.test(r.Link)?link(r.Link,r.Titolo):el('strong','',r.Titolo),el('span','',r.d.toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'})+(r.Km?', '+r.Km+' km':'')));return l}));$('oldbox').hidden=!old.length};
+// I testi del foglio sostituiscono quelli della pagina; se il foglio non risponde restano quelli scritti qui.
+fetch(TESTI).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const v=Object.fromEntries(csv(t).map(r=>[r.Voce,r.Testo]));
+for(const e of document.querySelectorAll('[data-v]'))if(v[e.dataset.v])e.textContent=v[e.dataset.v];const n=parseInt(v['Incidenti numero']);if(n>0)dots(n)}).catch(()=>{});
+fetch(TABELLA).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>show(csv(t))).catch(()=>$('next').replaceChildren(el('p','','Non riesco a caricare le pedalate in questo momento. Scrivici a info@fiabpavia.it.')));
+}</script></body></html>
