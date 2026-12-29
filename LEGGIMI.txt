@@ -1,0 +1,28 @@
+SITO FIAB PAVIA - COME MODIFICARLO
+
+Prima di tutto: fai una copia della cartella. Se qualcosa si rompe, riparti da quella.
+
+I FILE
+- index.html     la pagina: struttura, testi fissi, colori
+- testi.csv      titolo, frasi principali, quote, numeri degli incidenti
+- pedalate.csv   l'elenco delle pedalate
+- foto           le fotografie e il logo
+- font           i caratteri
+
+COSA CAMBIARE E DOVE
+- Titolo, quote, incidenti: testi.csv. Se li cambi in index.html, nel sito
+  online vincono comunque quelli di testi.csv.
+- Pedalate: pedalate.csv. Date come 14/03/2027. Se un testo contiene una
+  virgola, va tra virgolette: "Ore 9:30, stazione".
+- Una foto: metti quella nuova nella cartella foto con lo stesso nome.
+  In index.html aggiorna anche la descrizione (alt="...").
+- Colori: in index.html, nella riga che comincia con :root
+- Altri testi: in index.html cerca la frase e cambia solo le parole,
+  lasciando intatto quello che sta tra < e >
+
+COME APRIRLO
+- Per modificare: un programma per testo semplice, per esempio Visual Studio
+  Code (gratuito). Non Word e non Pages.
+- Per vedere il risultato: doppio clic su index.html. Aperto così, l'elenco
+  delle pedalate non si carica e le modifiche a testi.csv non si vedono: il
+  browser blocca la lettura delle tabelle dal computer. Online funzionano.
